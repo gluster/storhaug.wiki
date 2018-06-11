@@ -58,7 +58,7 @@ Enable the gluster shared-storage volume:
 `node1% gluster volume set all cluster.enable-shared-storage enable`  
 This takes a few moments. When done check that the `gluster_shared_storage` volume is mounted at `/run/gluster/shared_storage` on all the nodes.
 ## start the ctdbd and ganesha.nfsd daemons
-On the lead node:
+On the lead node:  
 `node1% storhaug setup`  
 You can watch the ctdb (/var/log/ctdb.log) and ganesha log (/var/log/ganesha/ganesha.log) to monitor their progress.
 From this point on you may enter storhaug commands from any of the participating nodes.
