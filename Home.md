@@ -1,4 +1,6 @@
 # Setting up HA for NFS-Ganesha using CTDB
+Suitable for use with GlusterFS 3.12 and later.  
+
 ## install the storhaug package on all participating nodes
 Install the storhaug package on **all** nodes using the appropriate command for your system:
 * `dnf install -y storhaug-nfs`
