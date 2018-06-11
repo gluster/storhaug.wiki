@@ -10,6 +10,7 @@ Note: this will install all the dependencies, e.g. ctdb, nfs-ganesha-gluster, gl
 On one of the participating nodes:  
 `node1% ssh-keygen -f /etc/sysconfig/storhaug.d/secret.pem`  
 When prompted for a password, press the Enter key.  
+  
 Copy the public key to all the nodes nodes:  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`  
