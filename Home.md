@@ -15,20 +15,25 @@ Copy the public key to all the nodes nodes:
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node3`  
 `...`  
+  
 **FIXME**: debian and /etc/sysconfig  
+  
 You can confirm that it works with:  
-`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
+`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`
+    
 ## populate /etc/ctdb/nodes and /etc/ctdb/public_addresses
 Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `/etc/ctdb/nodes` and populate it with the (fixed) IP addresses of the participating nodes. It should look like this:
 `192.168.122.81`  
 `192.168.122.82`  
 `192.168.122.83`  
 `192.168.122.84`  
+  
 On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with the floating IP addresses (a.k.a. VIPs) for the participating nodes. These must be different than the IP addresses in `/etc/ctdb/nodes`. It should look like this:  
 `192.168.122.85`  
 `192.168.122.86`  
 `192.168.122.87`  
 `192.168.122.88`  
+  
 ## edit `/etc/ctdb/ctdbd.conf`
 Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.
 Add or change the following lines:  
@@ -37,37 +42,47 @@ Add or change the following lines:
 `CTDB_NFS_STATE_MNT=/run/gluster/shared_storage`  
 `CTDB_NFS_SKIP_SHARE_CHECK=yes`  
 `NFS_HOSTNAME=localhost`  
+  
 ## create a bare minimum `/etc/ganesha/ganesha.conf` file
 On the lead node:  
 `node1% touch /etc/ganesha/ganesha.conf`  
 or  
 `node1% echo "### NFS-Ganesha.config" > /etc/ganesha/ganesha.conf`  
+  
 Note: you can edit this later to set global configuration options.
+  
 ## create a trusted storage pool and start the gluster shared-storage volume
 On all the participating nodes:
 `node1% systemctl start glusterd`  
 `node2% systemctl start glusterd`  
 `node3% systemctl start glusterd`  
 `...`  
+  
 On the lead node, peer probe the other nodes:  
 `node1% gluster peer probe node2`  
 `node1% gluster peer probe node3`  
 `...`  
+  
 **Optional**: on one of the other nodes, peer probe node1:  
 `node2% gluster peer probe node1`  
+  
 Enable the gluster shared-storage volume:  
 `node1% gluster volume set all cluster.enable-shared-storage enable`  
 This takes a few moments. When done check that the `gluster_shared_storage` volume is mounted at `/run/gluster/shared_storage` on all the nodes.
+  
 ## start the ctdbd and ganesha.nfsd daemons
 On the lead node:  
 `node1% storhaug setup`  
 You can watch the ctdb (/var/log/ctdb.log) and ganesha log (/var/log/ganesha/ganesha.log) to monitor their progress.
 From this point on you may enter storhaug commands from any of the participating nodes.
+  
 ## export a gluster volume
 Create a gluster volume  
 `node1% gluster volume create replica 2 myvol node1:/bricks/vol/myvol node2:/bricks/vol/myvol node3:/bricks/vol/myvol node4:/bricks/vol/myvol ...`  
+  
 Start the gluster volume you just created  
 `node1% gluster volume start myvol`  
+  
 Export the gluster volume from ganesha  
 `node1% storhaug export myvol`  
 
