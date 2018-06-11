@@ -4,6 +4,7 @@ Install the storhaug package on **all** nodes using the appropriate command for 
 * `dnf install -y storhaug-nfs`
 * `yum -y install storhaug-nfs`
 * `apt (or apt-get) install storhaug-nfs`
+  
 Note: this will install all the dependencies, e.g. ctdb, nfs-ganesha-gluster, glusterfs, and their related dependencies.
 ## Create a passwordless ssh key and copy it to all participating nodes
 On one of the participating nodes:  
