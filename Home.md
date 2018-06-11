@@ -52,19 +52,19 @@ On the lead node, peer probe the other nodes:
 `node1% gluster peer probe node2`  
 `node1% gluster peer probe node3`  
 `...`  
-**Optional**: on one of the other nodes, peer probe node1:
+**Optional**: on one of the other nodes, peer probe node1:  
 `node2% gluster peer probe node1`  
 Enable the gluster shared-storage volume:  
 `node1% gluster volume set all cluster.enable-shared-storage enable`  
-This takes a few moments. When do check that the gluster_shared_storage volume is mounted at /run/gluster/shared_storage on all the nodes.
-## start the ctdbd and ganesha.nfsd
+This takes a few moments. When done check that the `gluster_shared_storage` volume is mounted at `/run/gluster/shared_storage` on all the nodes.
+## start the ctdbd and ganesha.nfsd daemons
 On the lead node:
 `node1% storhaug setup`  
 You can watch the ctdb (/var/log/ctdb.log) and ganesha log (/var/log/ganesha/ganesha.log) to monitor their progress.
 From this point on you may enter storhaug commands from any of the participating nodes.
 ## export a gluster volume
 Create a gluster volume  
-`node1% gluster volume create replica 2 myvol node1:/bricks/vol/myvol node2:/bricks/vol/myvol node3:/bricks/vol/myvol node4:/bricks/vol/myvol`  
+`node1% gluster volume create replica 2 myvol node1:/bricks/vol/myvol node2:/bricks/vol/myvol node3:/bricks/vol/myvol node4:/bricks/vol/myvol ...`  
 Start the gluster volume you just created  
 `node1% gluster volume start myvol`  
 Export the gluster volume from ganesha  
