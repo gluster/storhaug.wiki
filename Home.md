@@ -7,7 +7,7 @@ Install the storhaug package on **all** nodes using the appropriate command for 
 Note: this will install all the dependencies, e.g. ctdb, nfs-ganesha-gluster, glusterfs, and their related dependencies.
 ## Create a passwordless ssh key and copy it to all participating nodes
 On one of the participating nodes:  
-`node1% ssh-keygen -f /etc/sysconfig/storhaug.d/secret.pem`
+`node1% ssh-keygen -f /etc/sysconfig/storhaug.d/secret.pem`  
 When prompted for a password, press the Enter key.  
 Copy the public key to all the nodes nodes:  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`  
