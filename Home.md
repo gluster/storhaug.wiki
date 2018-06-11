@@ -10,10 +10,10 @@ On one of the participating nodes:
 `node1% ssh-keygen -f /etc/sysconfig/storhaug.d/secret.pem`
 When prompted for a password, press the Enter key.
 Copy the public key to all the nodes nodes:
-`node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`
-`node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`
-`node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node3`
-`...`
+> `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`
+> `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`
+> `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node3`
+> `...`
 **FIXME**: debian and /etc/sysconfig
 You can confirm that it works with:
 `node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`
