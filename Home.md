@@ -32,10 +32,10 @@ Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `
 `192.168.122.84`  
   
 On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with the floating IP addresses (a.k.a. VIPs) for the participating nodes. These must be different than the IP addresses in `/etc/ctdb/nodes`. It should look like this:  
-`192.168.122.85`  
-`192.168.122.86`  
-`192.168.122.87`  
-`192.168.122.88`  
+`192.168.122.85 eth0`  
+`192.168.122.86 eth0`  
+`192.168.122.87 eth0`  
+`192.168.122.88 eth0`  
   
 ## edit `/etc/ctdb/ctdbd.conf`
 Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.
