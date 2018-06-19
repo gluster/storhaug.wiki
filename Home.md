@@ -5,25 +5,32 @@ Suitable for use with GlusterFS 3.12 and later.
 Install the storhaug package on **all** nodes using the appropriate command for your system:
 * `dnf install -y storhaug-nfs`
 * `yum -y install storhaug-nfs`
-* `apt (or apt-get) install storhaug-nfs`
+* `apt (or apt-get) install storhaug`
   
 Note: this will install all the dependencies, e.g. ctdb, nfs-ganesha-gluster, glusterfs, and their related dependencies.
 ## Create a passwordless ssh key and copy it to all participating nodes
-On one of the participating nodes:  
+On one of the participating nodes (Fedora, RHEL, CentOS):  
 `node1% ssh-keygen -f /etc/sysconfig/storhaug.d/secret.pem`  
+or (Debian, Ubuntu):  
+`node1% ssh-keygen -f /etc/default/storhaug.d/secret.pem`  
 When prompted for a password, press the Enter key.  
   
-Copy the public key to all the nodes nodes:  
+Copy the public key to all the nodes nodes (Fedora, RHEL, CentOS):
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node3`  
 `...`  
+or (Debian, Ubuntu):  
+`node1% ssh-copy-id -i /etc/default/storhaug.d/secret.pem.pub root@node1`  
+`node1% ssh-copy-id -i /etc/default/storhaug.d/secret.pem.pub root@node2`  
+`node1% ssh-copy-id -i /etc/default/storhaug.d/secret.pem.pub root@node3`  
+`...`  
   
-**FIXME**: debian and /etc/sysconfig  
-  
-You can confirm that it works with:  
+You can confirm that it works with (Fedora, RHEL, CentOS):  
 `node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`
-    
+or (Debian, Ubuntu):  
+`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
+
 ## populate /etc/ctdb/nodes and /etc/ctdb/public_addresses
 Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `/etc/ctdb/nodes` and populate it with the (fixed) IP addresses of the participating nodes. It should look like this:
 `192.168.122.81`  
