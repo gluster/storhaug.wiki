@@ -27,12 +27,12 @@ or (Debian, Ubuntu):
 `...`  
   
 You can confirm that it works with (Fedora, RHEL, CentOS):  
-`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`
+`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
 or (Debian, Ubuntu):  
 `node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
 
 ## populate /etc/ctdb/nodes and /etc/ctdb/public_addresses
-Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `/etc/ctdb/nodes` and populate it with the (fixed) IP addresses of the participating nodes. It should look like this:
+Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `/etc/ctdb/nodes` and populate it with the (fixed) IP addresses of the participating nodes. It should look like this:  
 `192.168.122.81`  
 `192.168.122.82`  
 `192.168.122.83`  
@@ -59,10 +59,10 @@ On the lead node:
 or  
 `node1% echo "### NFS-Ganesha.config" > /etc/ganesha/ganesha.conf`  
   
-Note: you can edit this later to set global configuration options.
+Note: you can edit this later to set global configuration options.  
   
 ## create a trusted storage pool and start the gluster shared-storage volume
-On all the participating nodes:
+On all the participating nodes:  
 `node1% systemctl start glusterd`  
 `node2% systemctl start glusterd`  
 `node3% systemctl start glusterd`  
