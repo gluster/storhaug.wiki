@@ -29,7 +29,7 @@ or (Debian, Ubuntu):
 You can confirm that it works with (Fedora, RHEL, CentOS):  
 `node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
 or (Debian, Ubuntu):  
-`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/sysconfig/storhaug.d/secret.pem root@node1`  
+`node1% ssh -oPasswordAuthentication=no -oStrictHostKeyChecking=no -i /etc/default/storhaug.d/secret.pem root@node1`  
 
 ## populate /etc/ctdb/nodes and /etc/ctdb/public_addresses
 Select one node as your lead node, e.g. `node1`. On the lead node, create/edit `/etc/ctdb/nodes` and populate it with the (fixed) IP addresses of the participating nodes. It should look like this:  
