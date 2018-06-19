@@ -15,7 +15,7 @@ or (Debian, Ubuntu):
 `node1% ssh-keygen -f /etc/default/storhaug.d/secret.pem`  
 When prompted for a password, press the Enter key.  
   
-Copy the public key to all the nodes nodes (Fedora, RHEL, CentOS):
+Copy the public key to all the nodes nodes (Fedora, RHEL, CentOS):  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node1`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node2`  
 `node1% ssh-copy-id -i /etc/sysconfig/storhaug.d/secret.pem.pub root@node3`  
