@@ -45,10 +45,10 @@ On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with 
 `192.168.122.88 eth0`  
   
 ## edit `/etc/ctdb/ctdbd.conf`
-Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.
----
+Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.  
+___
 Note: Managing Samba and Winbind is beyond the scope of this wiki at this point in time. If you want CTDB to manage those as well, this is where you would change `CTDB_MANAGES_SAMBA=yes` and `CTDB_MANAGES_WINBIND=yes` need to be checked.
----
+___
 Add or change the following lines:  
 `CTDB_NFS_CALLOUT=/etc/ctdb/nfs-ganesha-callout`  
 `CTDB_NFS_STATE_FS_TYPE=glusterfs`  
