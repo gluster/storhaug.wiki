@@ -46,6 +46,7 @@ On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with 
   
 ## edit `/etc/ctdb/ctdbd.conf`
 Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.  
+Uncomment (or add if necessary) the `CTDB_NODES=/etc/ctdb/nodes` and `CTDB_PUBLIC_ADDRESSES=/etc/ctdb/public_addresses` lines.
 ___
 Note: Managing Samba and Winbind is beyond the scope of this wiki at this point in time. If you want CTDB to manage those as well, this is where you would check that`CTDB_MANAGES_SAMBA=yes` and `CTDB_MANAGES_WINBIND=yes` are set accordingly.
 ___
