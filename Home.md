@@ -44,7 +44,7 @@ On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with 
 `192.168.122.87/24 eth0`  
 `192.168.122.88/24 eth0`  
   
-## edit `/etc/ctdb/ctdbd.conf`
+## Samba 4.8.x: edit `/etc/ctdb/ctdbd.conf`
 Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.  
 Uncomment (or add if necessary) the `CTDB_NODES=/etc/ctdb/nodes` and `CTDB_PUBLIC_ADDRESSES=/etc/ctdb/public_addresses` lines.
 ___
