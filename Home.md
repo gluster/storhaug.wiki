@@ -44,7 +44,7 @@ On the lead node, create/edit `/etc/ctdb/public_addresses` and populate it with 
 `192.168.122.87/24 eth0`  
 `192.168.122.88/24 eth0`  
   
-## Samba 4.8.x: edit `/etc/ctdb/ctdbd.conf`
+## Samba 4.8.x and earlier: edit `/etc/ctdb/ctdbd.conf`
 Ensure that the line `CTDB_MANAGES_NFS=yes` exists. If not, add it or change it from `no` to `yes`.  
 Uncomment (or add if necessary) the `CTDB_NODES=/etc/ctdb/nodes` and `CTDB_PUBLIC_ADDRESSES=/etc/ctdb/public_addresses` lines.
 ___
@@ -57,6 +57,10 @@ Add or change the following lines:
 `CTDB_NFS_SKIP_SHARE_CHECK=yes`  
 `NFS_HOSTNAME=localhost`  
   
+## Samba 4.9.0 and later: enable event script
+
+`node1% ctdb event script enable 20.nfs-ganesha.check`  
+ 
 ## create a bare minimum `/etc/ganesha/ganesha.conf` file
 On the lead node:  
 `node1% touch /etc/ganesha/ganesha.conf`  
