@@ -59,7 +59,7 @@ Add or change the following lines:
   
 ## Samba 4.9.0 and later: enable event script
 On each node:  
-`nodex% ln -s /etc/ctdb/nfs-checks-ganesha.d/20.nfs-ganesha.check /etc/ctdb/events/legacy/20.nfs-ganesha.script`
+`nodex% ln -s /etc/ctdb/nfs-checks-ganesha.d/20.nfs-ganesha.check /etc/ctdb/events/legacy/20.nfs-ganesha.script`  
 `node1% ctdb event script enable legacy 20.nfs-ganesha`  
  
 ## create a bare minimum `/etc/ganesha/ganesha.conf` file
